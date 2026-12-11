@@ -6,7 +6,7 @@
   <title>Survey Wallet - اربح من الاستطلاعات والألعاب</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f3f6fa; color: #1e293b; padding-bottom: 75px; }
+    body { margin: 0; background: #f3f6fa; color: #1e293b; padding-bottom: 80px; }
     header { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff; padding: 20px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
     header h1 { margin: 0; font-size: 24px; }
     header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
@@ -14,13 +14,15 @@
     .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
     .balance-box { display: flex; justify-content: space-between; align-items: center; }
     .points { font-size: 28px; font-weight: bold; color: #1d4ed8; }
-    .btn { background: #1d4ed8; color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
+    .btn { background: #1d4ed8; color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 12px; }
     .btn:hover { background: #1e40af; }
     .survey-area { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 30px 15px; text-align: center; color: #64748b; }
     .ref-box { display: flex; gap: 8px; margin-top: 10px; }
-    .ref-input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 13px; direction: ltr; }
+    .ref-input, .form-input { flex: 1; width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 14px; }
+    .ref-input { direction: ltr; }
     .ref-copy-btn { background: #0f172a; color: #fff; border: none; padding: 0 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-    
+    .form-label { display: block; font-size: 13px; font-weight: bold; color: #475569; margin: 12px 0 6px; }
+
     /* تنسيق بطاقات الألعاب */
     .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
     .game-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; text-align: center; background: #f8fafc; }
@@ -48,7 +50,7 @@
   </header>
 
   <div class="container">
-    <!-- بطاقة الرصيد (تظهر في كل الصفحات) -->
+    <!-- بطاقة الرصيد (ثابتة في الأعلى في كل الصفحات) -->
     <div class="card balance-box">
       <div>
         <div style="font-size:14px; color:#64748b;">رصيدك الحالي</div>
@@ -59,7 +61,7 @@
       </div>
     </div>
 
-    <!-- ================= الصفحة 1: الاستطلاعات والمحفظة ================= -->
+    <!-- ================= الصفحة 1: الاستطلاعات والإحالة ================= -->
     <div id="section-surveys">
       <div class="card">
         <h3 style="margin-top:0;">الاستطلاعات المتاحة</h3>
@@ -83,15 +85,9 @@
           عدد الأصدقاء المدعوين: 0 | أرباح الإحالة (10%): 0 نقطة
         </div>
       </div>
-
-      <div class="card">
-        <h3 style="margin-top:0;">سحب الأرباح</h3>
-        <p style="font-size:14px; color:#475569; margin-top:0;">الحد الأدنى للسحب هو 10000 نقطة ($10.00) عبر PayPal أو بطاقات الهدايا.</p>
-        <button class="btn" onclick="alert('يرجى جمع 10000 نقطة على الأقل لتفعيل زر السحب.')">طلب سحب الرصيد</button>
-      </div>
     </div>
 
-    <!-- ================= الصفحة 2: الألعاب (مجهزة لإضافة ألعابك لاحقاً) ================= -->
+    <!-- ================= الصفحة 2: الألعاب ================= -->
     <div id="section-games" style="display: none;">
       <div class="card">
         <h3 style="margin-top:0; color:#0f172a;">🎮 قسم الألعاب والمكافآت</h3>
@@ -117,6 +113,35 @@
         </div>
       </div>
     </div>
+
+    <!-- ================= الصفحة 3: سحب الأرباح (صفحة مستقلة) ================= -->
+    <div id="section-withdraw" style="display: none;">
+      <div class="card">
+        <h3 style="margin-top:0; color:#0f172a;">💸 سحب الأرباح</h3>
+        <p style="font-size:14px; color:#475569; margin-top:0;">
+          الحد الأدنى للسحب هو <strong>10000 نقطة ($10.00)</strong>. تتم مراجعة الطلبات وتنفيذها خلال 24 - 48 ساعة.
+        </p>
+
+        <label class="form-label" for="withdrawMethod">اختر وسيلة السحب:</label>
+        <select class="form-input" id="withdrawMethod">
+          <option value="paypal">PayPal ($10.00 - 10000 نقطة)</option>
+          <option value="usdt">USDT - TRC20 / BEP20 ($10.00 - 10000 نقطة)</option>
+          <option value="giftcard">بطاقات هدايا Google Play / Amazon ($10.00)</option>
+        </select>
+
+        <label class="form-label" for="withdrawAccount">بيانات حساب الاستلام (الإيميل أو عنوان المحفظة):</label>
+        <input type="text" class="form-input" id="withdrawAccount" placeholder="مثال: yourname@email.com أو عنوان USDT">
+
+        <button class="btn" onclick="submitWithdraw()">إرسال طلب السحب</button>
+      </div>
+
+      <div class="card">
+        <h4 style="margin-top:0; color:#0f172a;">سجل طلبات السحب</h4>
+        <p style="font-size:13px; color:#64748b; margin-bottom:0; text-align:center;">
+          لا توجد طلبات سحب سابقة حتى الآن.
+        </p>
+      </div>
+    </div>
   </div>
 
   <footer>
@@ -125,15 +150,19 @@
     <p>© 2026 Survey Wallet. جميع الحقوق محفوظة.</p>
   </footer>
 
-  <!-- شريط التنقل السفلي -->
+  <!-- شريط التنقل السفلي (3 صفحات) -->
   <nav class="bottom-nav">
     <button class="nav-item active" id="tab-surveys" onclick="switchTab('surveys')">
       <span class="nav-icon">📋</span>
-      الاستطلاعات والمحفظة
+      الاستطلاعات
     </button>
     <button class="nav-item" id="tab-games" onclick="switchTab('games')">
       <span class="nav-icon">🎮</span>
       الألعاب
+    </button>
+    <button class="nav-item" id="tab-withdraw" onclick="switchTab('withdraw')">
+      <span class="nav-icon">💸</span>
+      السحب
     </button>
   </nav>
 
@@ -146,23 +175,26 @@
       alert("تم نسخ رابط الإحالة بنجاح! شاركه مع أصدقائك.");
     }
 
-    function switchTab(tab) {
-      const surveysSec = document.getElementById("section-surveys");
-      const gamesSec = document.getElementById("section-games");
-      const tabSurveys = document.getElementById("tab-surveys");
-      const tabGames = document.getElementById("tab-games");
-
-      if (tab === 'surveys') {
-        surveysSec.style.display = 'block';
-        gamesSec.style.display = 'none';
-        tabSurveys.classList.add('active');
-        tabGames.classList.remove('active');
-      } else {
-        surveysSec.style.display = 'none';
-        gamesSec.style.display = 'block';
-        tabGames.classList.add('active');
-        tabSurveys.classList.remove('active');
+    function submitWithdraw() {
+      const account = document.getElementById("withdrawAccount").value.trim();
+      if (!account) {
+        alert("يرجى إدخال بيانات حساب الاستلام أولاً.");
+        return;
       }
+      alert("رصيدك الحالي أقل من الحد الأدنى للسحب (10000 نقطة = $10.00).");
+    }
+
+    function switchTab(tab) {
+      const tabs = ['surveys', 'games', 'withdraw'];
+      tabs.forEach(item => {
+        document.getElementById('section-' + item).style.display = (item === tab) ? 'block' : 'none';
+        const navBtn = document.getElementById('tab-' + item);
+        if (item === tab) {
+          navBtn.classList.add('active');
+        } else {
+          navBtn.classList.remove('active');
+        }
+      });
     }
   </script>
 
