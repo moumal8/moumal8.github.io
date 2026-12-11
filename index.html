@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survey Wallet - اربح من الاستطلاعات</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f3f6fa; color: #1e293b; }
+    header { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff; padding: 20px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+    header h1 { margin: 0; font-size: 24px; }
+    header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
+    .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
+    .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .balance-box { display: flex; justify-content: space-between; align-items: center; }
+    .points { font-size: 28px; font-weight: bold; color: #1d4ed8; }
+    .btn { background: #1d4ed8; color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
+    .btn:hover { background: #1e40af; }
+    .survey-area { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 30px 15px; text-align: center; color: #64748b; }
+    footer { text-align: center; padding: 20px; font-size: 13px; color: #64748b; }
+    footer a { color: #1d4ed8; text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Survey Wallet</h1>
+    <p>أكمل الاستطلاعات البسيطة واجمع النقاط واستبدلها بمكافآت</p>
+  </header>
+
+  <div class="container">
+    <div class="card balance-box">
+      <div>
+        <div style="font-size:14px; color:#64748b;">رصيدك الحالي</div>
+        <div class="points">0 نقطة</div>
+      </div>
+      <div style="text-align:left; font-size:13px; color:#16a34a; font-weight:bold;">
+        1000 نقطة = $1.00
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">الاستطلاعات المتاحة</h3>
+      <div class="survey-area" id="offerwall-container">
+        <!-- سيتم وضع رابط CPX Research هنا فور التفعيل -->
+        <p><strong>جاري تجهيز بوابة الاستطلاعات...</strong></p>
+        <p style="font-size:13px;">ستظهر هنا استطلاعات CPX Research فور تفعيل حساب الناشر.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">سحب الأرباح</h3>
+      <p style="font-size:14px; color:#475569; margin-top:0;">الحد الأدنى للسحب هو 5000 نقطة ($5.00) عبر PayPal أو بطاقات الهدايا.</p>
+      <button class="btn" onclick="alert('يرجى جمع 5000 نقطة على الأقل لتفعيل زر السحب.')">طلب سحب الرصيد</button>
+    </div>
+  </div>
+
+  <footer>
+    <a href="privacy.html">سياسة الخصوصية وشروط الاستخدام</a> |
+    <a href="mailto:surveywallet.app@gmail.com">تواصل معنا</a>
+    <p>© 2026 Survey Wallet. جميع الحقوق محفوظة.</p>
+  </footer>
+
+</body>
+</html>
