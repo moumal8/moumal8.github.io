@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Survey Wallet - اربح من الاستطلاعات</title>
+  <title>Survey Wallet - اربح من الاستطلاعات والألعاب</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f3f6fa; color: #1e293b; }
+    body { margin: 0; background: #f3f6fa; color: #1e293b; padding-bottom: 75px; }
     header { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff; padding: 20px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
     header h1 { margin: 0; font-size: 24px; }
     header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
@@ -17,6 +17,25 @@
     .btn { background: #1d4ed8; color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
     .btn:hover { background: #1e40af; }
     .survey-area { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 30px 15px; text-align: center; color: #64748b; }
+    .ref-box { display: flex; gap: 8px; margin-top: 10px; }
+    .ref-input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 13px; direction: ltr; }
+    .ref-copy-btn { background: #0f172a; color: #fff; border: none; padding: 0 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    
+    /* تنسيق بطاقات الألعاب */
+    .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+    .game-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; text-align: center; background: #f8fafc; }
+    .game-icon { font-size: 32px; margin-bottom: 8px; }
+    .game-title { font-weight: bold; font-size: 15px; margin-bottom: 4px; color: #0f172a; }
+    .game-reward { font-size: 12px; color: #16a34a; font-weight: bold; margin-bottom: 10px; }
+    .game-btn { background: #7c3aed; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; width: 100%; }
+    .game-btn:hover { background: #6d28d9; }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; border-top: 1px solid #e2e8f0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 1000; }
+    .nav-item { flex: 1; text-align: center; padding: 10px 0; cursor: pointer; color: #64748b; font-size: 13px; font-weight: bold; border: none; background: none; }
+    .nav-item.active { color: #1d4ed8; border-top: 3px solid #1d4ed8; background: #eff6ff; }
+    .nav-icon { display: block; font-size: 20px; margin-bottom: 2px; }
+
     footer { text-align: center; padding: 20px; font-size: 13px; color: #64748b; }
     footer a { color: #1d4ed8; text-decoration: none; margin: 0 8px; }
   </style>
@@ -25,10 +44,11 @@
 
   <header>
     <h1>Survey Wallet</h1>
-    <p>أكمل الاستطلاعات البسيطة واجمع النقاط واستبدلها بمكافآت</p>
+    <p>أكمل الاستطلاعات والعب واجمع النقاط واستبدلها بمكافآت</p>
   </header>
 
   <div class="container">
+    <!-- بطاقة الرصيد (تظهر في كل الصفحات) -->
     <div class="card balance-box">
       <div>
         <div style="font-size:14px; color:#64748b;">رصيدك الحالي</div>
@@ -39,19 +59,63 @@
       </div>
     </div>
 
-    <div class="card">
-      <h3 style="margin-top:0;">الاستطلاعات المتاحة</h3>
-      <div class="survey-area" id="offerwall-container">
-        <!-- سيتم وضع رابط CPX Research هنا فور التفعيل -->
-        <p><strong>جاري تجهيز بوابة الاستطلاعات...</strong></p>
-        <p style="font-size:13px;">ستظهر هنا استطلاعات CPX Research فور تفعيل حساب الناشر.</p>
+    <!-- ================= الصفحة 1: الاستطلاعات والمحفظة ================= -->
+    <div id="section-surveys">
+      <div class="card">
+        <h3 style="margin-top:0;">الاستطلاعات المتاحة</h3>
+        <div class="survey-area" id="offerwall-container">
+          <!-- سيتم وضع رابط CPX Research هنا فور التفعيل -->
+          <p><strong>جاري تجهيز بوابة الاستطلاعات...</strong></p>
+          <p style="font-size:13px;">ستظهر هنا استطلاعات CPX Research فور تفعيل حساب الناشر.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:#0f172a;">🎁 ادعُ أصدقاءك واربح 10%</h3>
+        <p style="font-size:14px; color:#475569; margin-top:0;">
+          شارك رابط الدعوة الخاص بك مع أصدقائك، واحصل على عمولة <strong>10%</strong> من النقاط التي يكسبونها عند إكمال الاستطلاعات دون أي خصم من رصيدهم!
+        </p>
+        <div class="ref-box">
+          <input type="text" class="ref-input" id="refLink" value="https://surveywallet-app.github.io/?ref=guest" readonly>
+          <button class="ref-copy-btn" onclick="copyRef()">نسخ</button>
+        </div>
+        <div style="font-size:13px; color:#16a34a; margin-top:8px; font-weight:bold;">
+          عدد الأصدقاء المدعوين: 0 | أرباح الإحالة (10%): 0 نقطة
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">سحب الأرباح</h3>
+        <p style="font-size:14px; color:#475569; margin-top:0;">الحد الأدنى للسحب هو 10000 نقطة ($10.00) عبر PayPal أو بطاقات الهدايا.</p>
+        <button class="btn" onclick="alert('يرجى جمع 10000 نقطة على الأقل لتفعيل زر السحب.')">طلب سحب الرصيد</button>
       </div>
     </div>
 
-    <div class="card">
-      <h3 style="margin-top:0;">سحب الأرباح</h3>
-      <p style="font-size:14px; color:#475569; margin-top:0;">الحد الأدنى للسحب هو 10000 نقطة ($10.00) عبر PayPal أو بطاقات الهدايا.</p>
-      <button class="btn" onclick="alert('يرجى جمع 5000 نقطة على الأقل لتفعيل زر السحب.')">طلب سحب الرصيد</button>
+    <!-- ================= الصفحة 2: الألعاب (مجهزة لإضافة ألعابك لاحقاً) ================= -->
+    <div id="section-games" style="display: none;">
+      <div class="card">
+        <h3 style="margin-top:0; color:#0f172a;">🎮 قسم الألعاب والمكافآت</h3>
+        <p style="font-size:14px; color:#475569; margin-top:0;">
+          العب الألعاب المصغّرة واجمع نقاطاً إضافية تُضاف مباشرة إلى محفظتك!
+        </p>
+
+        <!-- ضع ألعابك أو روابط الألعاب هنا مستقبلاً -->
+        <div class="games-grid" id="games-list">
+          <div class="game-card">
+            <div class="game-icon">🎯</div>
+            <div class="game-title">لعبة 1 (قريباً)</div>
+            <div class="game-reward">+50 نقطة</div>
+            <button class="game-btn" onclick="alert('سيتم تفعيل هذه اللعبة قريباً!')">العب الآن</button>
+          </div>
+
+          <div class="game-card">
+            <div class="game-icon">🧩</div>
+            <div class="game-title">لعبة 2 (قريباً)</div>
+            <div class="game-reward">+100 نقطة</div>
+            <button class="game-btn" onclick="alert('سيتم تفعيل هذه اللعبة قريباً!')">العب الآن</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -60,6 +124,47 @@
     <a href="mailto:surveywallet.app@gmail.com">تواصل معنا</a>
     <p>© 2026 Survey Wallet. جميع الحقوق محفوظة.</p>
   </footer>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="tab-surveys" onclick="switchTab('surveys')">
+      <span class="nav-icon">📋</span>
+      الاستطلاعات والمحفظة
+    </button>
+    <button class="nav-item" id="tab-games" onclick="switchTab('games')">
+      <span class="nav-icon">🎮</span>
+      الألعاب
+    </button>
+  </nav>
+
+  <script>
+    function copyRef() {
+      const copyText = document.getElementById("refLink");
+      copyText.select();
+      copyText.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(copyText.value);
+      alert("تم نسخ رابط الإحالة بنجاح! شاركه مع أصدقائك.");
+    }
+
+    function switchTab(tab) {
+      const surveysSec = document.getElementById("section-surveys");
+      const gamesSec = document.getElementById("section-games");
+      const tabSurveys = document.getElementById("tab-surveys");
+      const tabGames = document.getElementById("tab-games");
+
+      if (tab === 'surveys') {
+        surveysSec.style.display = 'block';
+        gamesSec.style.display = 'none';
+        tabSurveys.classList.add('active');
+        tabGames.classList.remove('active');
+      } else {
+        surveysSec.style.display = 'none';
+        gamesSec.style.display = 'block';
+        tabGames.classList.add('active');
+        tabSurveys.classList.remove('active');
+      }
+    }
+  </script>
 
 </body>
 </html>
