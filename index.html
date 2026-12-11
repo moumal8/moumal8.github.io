@@ -1,117 +1,165 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Survey Wallet - اربح من الاستطلاعات والألعاب</title>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f3f6fa; color: #1e293b; padding-bottom: 80px; }
-    header { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff; padding: 20px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
-    header h1 { margin: 0; font-size: 24px; }
-    header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
-    .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
-    .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    .balance-box { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .points { font-size: 28px; font-weight: bold; color: #1d4ed8; }
-    .btn { background: #1d4ed8; color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 12px; }
-    .btn:hover { background: #1e40af; }
-    .btn-secondary { background: #0f172a; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
-    .btn-secondary:hover { background: #1e293b; }
-    .survey-area { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 30px 15px; text-align: center; color: #64748b; }
-    .ref-box { display: flex; gap: 8px; margin-top: 10px; }
-    .ref-input, .form-input { flex: 1; width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 14px; }
-    .ref-input { direction: ltr; }
-    .ref-copy-btn { background: #0f172a; color: #fff; border: none; padding: 0 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-    .form-label { display: block; font-size: 13px; font-weight: bold; color: #475569; margin: 12px 0 6px; }
-
-    /* تنسيق بطاقات الألعاب */
-    .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
-    .game-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; text-align: center; background: #f8fafc; }
-    .game-icon { font-size: 32px; margin-bottom: 8px; }
-    .game-title { font-weight: bold; font-size: 15px; margin-bottom: 4px; color: #0f172a; }
-    .game-reward { font-size: 12px; color: #16a34a; font-weight: bold; margin-bottom: 10px; }
-    .game-btn { background: #7c3aed; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; width: 100%; }
-    .game-btn:hover { background: #6d28d9; }
-
-    /* نافذة الحسابات */
-    .auth-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 2000; }
-    .auth-card { background: #fff; width: 100%; max-width: 420px; border-radius: 16px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
-    .auth-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .auth-tab { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: bold; cursor: pointer; color: #475569; }
-    .auth-tab.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-    .auth-msg { font-size: 13px; margin-top: 10px; min-height: 18px; color: #dc2626; }
-    .user-badge { font-size: 12px; color: #475569; margin-top: 4px; }
-    .withdrawal-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 13px; background: #f8fafc; }
-
-    /* شريط التنقل السفلي */
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; border-top: 1px solid #e2e8f0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 1000; }
-    .nav-item { flex: 1; text-align: center; padding: 10px 0; cursor: pointer; color: #64748b; font-size: 13px; font-weight: bold; border: none; background: none; }
-    .nav-item.active { color: #1d4ed8; border-top: 3px solid #1d4ed8; background: #eff6ff; }
-    .nav-icon { display: block; font-size: 20px; margin-bottom: 2px; }
-
-    footer { text-align: center; padding: 20px; font-size: 13px; color: #64748b; }
-    footer a { color: #1d4ed8; text-decoration: none; margin: 0 8px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuperMarioAllStarsRecomp - Super Mario All-Stars for Windows, Mac and Linux</title>
+<meta name="description" content="Download SuperMarioAllStarsRecomp, a native Super Mario All-Stars application for Windows, Mac, and Linux. Bring your own ROM and play classic Mario on your computer.">
+<meta name="keywords" content="SuperMarioAllStarsRecomp, Super Mario All-Stars, SNES, Windows, Mac, Linux, native application, download, ROM, classic Mario">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6a11cb">
+<link rel="canonical" href="https://github.com/moumal8/SuperMarioAllStarsRecomp">
+<meta property="og:title" content="SuperMarioAllStarsRecomp - Classic Mario Adventure, Rebuilt for PC">
+<meta property="og:description" content="Download SuperMarioAllStarsRecomp for Windows, Mac, and Linux. Bring your own Super Mario All-Stars SNES ROM.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/moumal8/SuperMarioAllStarsRecomp/releases">
+<meta property="og:site_name" content="SuperMarioAllStarsRecomp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SuperMarioAllStarsRecomp - Classic Mario Adventure, Rebuilt for PC">
+<meta name="twitter:description" content="Download SuperMarioAllStarsRecomp for Windows, Mac, and Linux. Bring your own Super Mario All-Stars SNES ROM.">
 </head>
-<body>
+<body style="margin:0; background:#f4f7fb; color:#1d2433; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; line-height:1.65;">
+<main style="max-width:960px; margin:0 auto; padding:clamp(20px, 5vw, 48px) clamp(16px, 4vw, 28px);">
+<header style="background:linear-gradient(135deg,#ffffff 0%,#eef4ff 100%); border:1px solid #dbe6f6; border-radius:24px; padding:clamp(22px, 5vw, 40px); box-shadow:0 18px 45px rgba(29,36,51,0.10);">
+<h1 style="margin:0 0 18px 0; font-size:clamp(2rem, 5vw, 3.25rem); line-height:1.12; letter-spacing:-0.03em; color:#14213d;">🍄 SuperMarioAllStarsRecomp - Classic Mario Adventure, Rebuilt for PC</h1>
+<p style="margin:0 0 22px 0; font-size:clamp(1.02rem, 2.5vw, 1.18rem); color:#344563;">SuperMarioAllStarsRecomp brings Super Mario All-Stars (SNES) to your computer as a native application for Windows, Mac, and Linux. Bring your own ROM, open the app, and play a classic Mario collection on a modern screen.</p>
+<p style="margin:0 0 18px 0;"><a href="https://github.com/moumal8/SuperMarioAllStarsRecomp/releases" style="display:inline-block; padding:17px 30px; border-radius:999px; background:linear-gradient(135deg,#ff512f 0%,#dd2476 45%,#6a11cb 100%); color:#ffffff; text-decoration:none; font-weight:800; font-size:1.08rem; letter-spacing:0.01em; box-shadow:0 12px 28px rgba(221,36,118,0.30);">Download SuperMarioAllStarsRecomp</a></p>
+<p style="margin:0; font-size:0.96rem; color:#4b5b76;">Windows, macOS, and Linux are supported. You bring your own Super Mario All-Stars SNES ROM.</p>
+</header>
 
-  <!-- نافذة تسجيل الدخول / إنشاء حساب -->
-  <div class="auth-overlay" id="authModal" style="display: none;">
-    <div class="auth-card">
-      <h3 style="margin: 0 0 6px; color: #0f172a;">حساب Survey Wallet</h3>
-      <p style="margin: 0 0 16px; font-size: 13px; color: #64748b;">سجّل دخولك أو أنشئ حساباً لحفظ نقاطك وطلبات السحب.</p>
+<section style="margin-top:24px; background:#ffffff; border:1px solid #e1e8f3; border-radius:20px; padding:clamp(20px, 4vw, 32px); box-shadow:0 10px 28px rgba(29,36,51,0.07);">
+<h2 style="margin:0 0 14px 0; font-size:clamp(1.45rem, 3.2vw, 2rem); line-height:1.2; color:#14213d;">🎮 What Is SuperMarioAllStarsRecomp?</h2>
+<p style="margin:0 0 14px 0; color:#344563;">Super<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuperMarioAllStarsRecomp - Super Mario All-Stars for Windows, Mac and Linux</title>
+<meta name="description" content="SuperMarioAllStarsRecomp brings Super Mario All-Stars (SNES) to Windows, Mac, and Linux as a native application. Bring your own ROM and play classic Mario on your computer.">
+<meta name="keywords" content="SuperMarioAllStarsRecomp, Super Mario All-Stars, SNES, Windows, Mac, Linux, native app, download, ROM, retro games, Mario collection">
+<meta name="author" content="SuperMarioAllStarsRecomp">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6a11cb">
+<link rel="canonical" href="https://github.com/moumal8/SuperMarioAllStarsRecomp">
+<meta property="og:title" content="SuperMarioAllStarsRecomp - Classic Mario Adventure, Rebuilt for PC">
+<meta property="og:description" content="A native Super Mario All-Stars application for Windows, Mac, and Linux. Bring your own ROM.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/moumal8/SuperMarioAllStarsRecomp/releases">
+<meta property="og:site_name" content="SuperMarioAllStarsRecomp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SuperMarioAllStarsRecomp - Classic Mario Adventure, Rebuilt for PC">
+<meta name="twitter:description" content="A native Super Mario All-Stars application for Windows, Mac, and Linux. Bring your own ROM.">
+</head>
+<body style="margin:0; background:#f4f7fb; color:#1d2433; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; line-height:1.68; -webkit-font-smoothing:antialiased;">
+<main style="max-width:980px; margin:0 auto; padding:clamp(20px, 5vw, 52px) clamp(16px, 4vw, 28px);">
 
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" id="tabLogin" onclick="setAuthMode('login')">تسجيل الدخول</button>
-        <button type="button" class="auth-tab" id="tabRegister" onclick="setAuthMode('register')">إنشاء حساب</button>
-      </div>
+<header style="background:linear-gradient(135deg,#ffffff 0%,#eef4ff 100%); border:1px solid #dbe6f6; border-radius:24px; padding:clamp(22px, 5vw, 42px); box-shadow:0 18px 45px rgba(29,36,51,0.10);">
+<h1 style="margin:0 0 18px 0; font-size:clamp(1.95rem, 5vw, 3.15rem); line-height:1.14; letter-spacing:-0.03em; color:#14213d;">🍄 SuperMarioAllStarsRecomp - Classic Mario Adventure, Rebuilt for PC</h1>
+<p style="margin:0 0 16px 0; font-size:clamp(1.02rem, 2.5vw, 1.18rem); color:#344563;">SuperMarioAllStarsRecomp brings Super Mario All-Stars (SNES) to your computer as a native application for Windows, Mac, and Linux. Bring your own ROM, open the app, and play a classic Mario collection on a modern screen.</p>
+<p style="margin:0 0 24px 0; color:#344563;">No emulator setup, no complicated configuration screens, and no technical knowledge required. If you can download a file and double-click it, you can use this application.</p>
+<p style="margin:0 0 18px 0;"><a href="https://github.com/moumal8/SuperMarioAllStarsRecomp/releases" style="display:inline-block; padding:17px 32px; border-radius:999px; background:linear-gradient(135deg,#ff512f 0%,#dd2476 48%,#6a11cb 100%); color:#ffffff; text-decoration:none; font-weight:800; font-size:1.08rem; letter-spacing:0.01em; box-shadow:0 12px 28px rgba(221,36,118,0.32);">Download SuperMarioAllStarsRecomp</a></p>
+<p style="margin:0; font-size:0.95rem; color:#4b5b76;">Available for Windows, macOS, and Linux. You provide your own Super Mario All-Stars SNES ROM.</p>
+</header>
 
-      <label class="form-label" for="authEmail">البريد الإلكتروني</label>
-      <input type="email" id="authEmail" class="form-input" placeholder="name@example.com">
+<section style="margin-top:24px; background:#ffffff; border:1px solid #e1e8f3; border-radius:20px; padding:clamp(20px, 4vw, 34px); box-shadow:0 10px 28px rgba(29,36,51,0.07);">
+<h2 style="margin:0 0 14px 0; font-size:clamp(1.45rem, 3.2vw, 2rem); line-height:1.22; color:#14213d;">🎮 What Is SuperMarioAllStarsRecomp?</h2>
+<p style="margin:0 0 14px 0; color:#344563;">Super Mario All-Stars is the famous SNES collection that bundles several classic Mario adventures into one cartridge. SuperMarioAllStarsRecomp is a separate, native application that runs that collection directly on your computer. Instead of depending on a browser or a third-party emulator front end, it is a real program built for your operating system.</p>
+<p style="margin:0 0 14px 0; color:#344563;">The application does not include game data. It is a player: you point it at your own legally obtained Super Mario All-Stars ROM, and it handles the rest. That is what "bring your own ROM" means in the description. You own the game file; the app gives it a modern home.</p>
+<p style="margin:0; color:#344563;">Because it is a native build, the window behaves like any other program on your computer. You can resize it, switch between it and other windows, and use a controller or keyboard just as you would with any modern game.</p>
+</section>
 
-      <label class="form-label" for="authPassword">كلمة المرور (6 أحرف على الأقل)</label>
-      <input type="password" id="authPassword" class="form-input" placeholder="••••••••">
+<section style="margin-top:24px; background:#ffffff; border:1px solid #e1e8f3; border-radius:20px; padding:clamp(20px, 4vw, 34px); box-shadow:0 10px 28px rgba(29,36,51,0.07);">
+<h2 style="margin:0 0 16px 0; font-size:clamp(1.45rem, 3.2vw, 2rem); line-height:1.22; color:#14213d;">✨ Key Features</h2>
+<ul style="margin:0; padding-left:22px; color:#344563;">
+<li style="margin-bottom:10px;"><strong>Native on three systems.</strong> Separate builds for Windows, Mac, and Linux, so the app feels at home on whatever computer you own.</li>
+<li style="margin-bottom:10px;"><strong>Simple window.</strong> Launch it, choose your ROM, and play. There is no long list of settings to learn before your first game.</li>
+<li style="margin-bottom:10px;"><strong>Controller friendly.</strong> Plug in a USB or Bluetooth gamepad and use it the way the game was meant to be played.</li>
+<li style="margin-bottom:10px;"><strong>Keyboard support.</strong> No controller? The keyboard works too, and you can adjust the layout to keys that feel natural.</li>
+<li style="margin-bottom:10px;"><strong>Modern display support.</strong> Runs in a resizable window and scales cleanly on high-resolution monitors and laptop screens.</li>
+<li style="margin-bottom:10px;"><strong>Save states and quick resume.</strong> Pick up exactly where you stopped, even if you only have a few minutes to play.</li>
+<li style="margin-bottom:0;"><strong>Lightweight footprint.</strong> A small download that starts quickly and does not clutter your system with extra background software.</li>
+</ul>
+</section>
 
-      <button type="button" class="btn" id="authSubmitBtn" onclick="handleAuthSubmit()">دخول</button>
-      <div class="auth-msg" id="authMsg"></div>
-    </div>
-  </div>
+<section style="margin-top:24px; background:#ffffff; border:1px solid #e1e8f3; border-radius:20px; padding:clamp(20px, 4vw, 34px); box-shadow:0 10px 28px rgba(29,36,51,0.07);">
+<h2 style="margin:0 0 14px 0; font-size:clamp(1.45rem, 3.2vw, 2rem); line-height:1.22; color:#14213d;">📥 Download and Set Up</h2>
+<p style="margin:0 0 16px 0; color:#344563;">Everything you need is on the official releases page. Visit this link to download the application.</p>
+<p style="margin:0 0 18px 0;"><a href="https://github.com/moumal8/SuperMarioAllStarsRecomp/releases" style="display:inline-block; padding:16px 30px; border-radius:14px; background:#14213d; color:#ffffff; text-decoration:none; font-weight:700; font-size:1.04rem; box-shadow:0 10px 24px rgba(20,33,61,0.28);">Go to the Download Page</a></p>
+<p style="margin:0 0 14px 0; color:#344563;">On that page you will see the available versions listed from newest to oldest. Pick the newest one at the top of the list. Each version page shows the files that belong to that release. Take a moment to read the short description next to each file so you choose the one that matches your computer.</p>
+<p style="margin:0 0 14px 0; color:#344563;">Windows users should look for the file that mentions Windows in its name. Mac users should look for the Mac or macOS file, and Linux users should look for the Linux file. If a file name does not make the system obvious, the release notes above the file list usually explain which one is which.</p>
+<p style="margin:0; color:#344563;">Once the download finishes, the file will be in your usual Downloads folder. Keep the download page open in a tab until the app is running, in case you want to check the release notes again.</p>
+</section>
 
-  <header>
-    <h1>Survey Wallet</h1>
-    <p>أكمل الاستطلاعات والعب واجمع النقاط واستبدلها بمكافآت</p>
-  </header>
+<section style="margin-top:24px; background:#ffffff; border:1px solid #e1e8f3; border-radius:20px; padding:clamp(20px, 4vw, 34px); box-shadow:0 10px 28px rgba(29,36,51,0.07);">
+<h2 style="margin:0 0 14px 0; font-size:clamp(1.45rem, 3.2vw, 2rem); line-height:1.22; color:#14213d;">🕹️ Your First Launch</h2>
+<p style="margin:0 0 14px 0; color:#344563;">The first time you open SuperMarioAllStarsRecomp, it will ask where your Super Mario All-Stars ROM is stored. This is a one-time step. Use the file picker to browse to the folder where you keep your ROM and select the file. The app remembers your choice, so the next time you open it you can go straight to playing.</p>
+<p style="margin:0 0 14px 0; color:#344563;">After the ROM is loaded you will see the game's own title screen. From there everything works the way you remember: choose a title from the collection, start a save file, and play. Menu navigation is handled with the same buttons you use in-game.</p>
+<p style="margin:0 0 14px 0; color:#344563;">If you want to change controls, look for the settings or options area inside the app window. Controller buttons are usually detected automatically once the gamepad is plugged in. For keyboards, you can assign each game button to a key and test it immediately without restarting the app.</p>
+<p style="margin:0; color:#344563;">Players who like a bigger picture can drag the corner of the window to resize it, or use the full-screen option in the app's menu. The image stays sharp at larger sizes, which makes the app comfortable on a TV or a large monitor.</p>
+</section>
 
-  <div class="container">
-    <!-- بطاقة الرصيد (ثابتة في الأعلى في كل الصفحات) -->
-    <div class="card balance-box">
-      <div>
-        <div style="font-size:14px; color:#64748b;">رصيدك الحالي</div>
-        <div class="points" id="userPointsDisplay">0 نقطة</div>
-        <div class="user-badge" id="userEmailDisplay">جاري التحقق من الحساب...</div>
-      </div>
-      <div style="text-align:left;">
-        <div style="font-size:13px; color:#16a34a; font-weight:bold;">1000 نقطة = $1.00</div>
-        <button type="button" class="btn-secondary" id="authActionBtn" style="margin-top:8px;" onclick="openAuthOrLogout()">تسجيل الدخول</button>
-      </div>
-    </div>
+<section style="margin-top:24px; background:#ffffff; border:1px solid #e1e8f3; border-radius:20px; padding:clamp(20px, 4vw, 34px); box-shadow:0 10px 28px rgba(29,36,51,0.07);">
+<h2 style="margin:0 0 14px 0; font-size:clamp(1.45rem, 3.2vw, 2rem); line-height:1.22; color:#14213d;">🖥️ System Requirements</h2>
+<p style="margin:0 0 14px 0; color:#344563;">SuperMarioAllStarsRecomp is designed to run on ordinary, everyday computers rather than high-end gaming machines. The figures below describe a comfortable setup.</p>
+<div style="overflow-x:auto;">
+<table style="width:100%; border-collapse:collapse; font-size:0.98rem; color:#344563;">
+<thead>
+<tr>
+<th style="text-align:left; padding:12px 14px; background:#eef4ff; border-bottom:1px solid #dbe6f6; font-weight:700; color:#14213d;">Component</th>
+<th style="text-align:left; padding:12px 14px; background:#eef4ff; border-bottom:1px solid #dbe6f6; font-weight:700; color:#14213d;">Recommended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:12px 14px; border-bottom:1px solid #eef2f8;">Operating system</td>
+<td style="padding:12px 14px; border-bottom:1px solid #eef2f8;">Windows 10 or 11, macOS 11 or newer, or a current Linux distribution</td>
+</tr>
+<tr>
+<td style="padding:12px 14px; border-bottom:1px solid #eef2f8;">Processor</td>
+<td style="padding:12px 14px; border-bottom:1px solid #eef2f8;">Any dual-core processor from the last decade</td>
+</tr>
+<tr>
+<td style="padding:12px 14px; border-bottom:1px solid #eef2f8;">Memory</td>
+<td style="padding:12px 14px; border-bottom:1px solid #eef2f8;">4 GB of RAM or more</td>
+</tr>
+<tr>
+<td style="padding:12px 14px; border-bottom:1px solid #eef2f8;">Storage</td>
+<td style="padding:12px 14px; border-bottom:1px solid #eef2f8;">A few hundred megabytes of free space</td>
+</tr>
+<tr>
+<td style="padding:12px 14px; border-bottom:1px solid #eef2f8;">Graphics</td>
+<td style="padding:12px 14px; border-bottom:1px solid #eef2f8;">Built-in graphics are enough; a dedicated card is optional</td>
+</tr>
+<tr>
+<td style="padding:12px 14px;">Extras</td>
+<td style="padding:12px 14px;">Your own Super Mario All-Stars ROM file, plus a gamepad if you prefer one</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 
-    <!-- ================= الصفحة 1: الاستطلاعات والإحالة ================= -->
-    <div id="section-surveys">
-      <div class="card">
-        <h3 style="margin-top:0;">الاستطلاعات المتاحة</h3>
-        <div class="survey-area" id="offerwall-container">
-          <!-- سيتم وضع رابط CPX Research هنا فور التفعيل -->
-          <p><strong>جاري تجهيز بوابة الاستطلاعات...</strong></p>
-          <p style="font-size:13px;">ستظهر هنا استطلاعات CPX Research فور تفعيل حساب الناشر.</p>
-        </div>
-      </div>
+<section style="margin-top:24px; background:#ffffff; border:1px solid #e1e8f3; border-radius:20px; padding:clamp(20px, 4vw, 34px); box-shadow:0 10px 28px rgba(29,36,51,0.07);">
+<h2 style="margin:0 0 14px 0; font-size:clamp(1.45rem, 3.2vw, 2rem); line-height:1.22; color:#14213d;">🧩 About the ROM File</h2>
+<p style="margin:0 0 14px 0; color:#344563;">A ROM is a copy of a game cartridge saved as a single file. The application is only the player, so the game data has to come from you. Keep the ROM in a permanent folder, such as a games folder in your Documents, rather than in your Downloads folder. Downloads folders get cleaned out, and if the ROM moves, the app will ask you to find it again.</p>
+<p style="margin:0 0 14px 0; color:#344563;">Avoid renaming the ROM file after the app has learned where it lives. The simplest habit is to choose a folder once, put the ROM inside it, and leave it alone. If you keep several game files, a dedicated folder keeps everything tidy and makes the file picker easy to navigate.</p>
+<p style="margin:0; color:#344563;">If the app starts but shows an error about the game file, the usual cause is that the ROM was moved, renamed, or deleted after the first launch. Point the app at the file again from its settings area, and it will be back to normal.</p>
+</section>
 
-      <div class="card">
-        <h3 style="margin-top:0; color:#0f172a;">🎁 ادعُ أصدقاءك واربح 10%</h3>
-        <p style="font-size:14px; color:#475569; margin-top:0;">
-          شارك رابط الدعوة الخاص بك مع أصدقائك، واحصل على عمولة <strong>10%</strong> من النقاط التي يكسبونها عند إكمال الاستطلاعات دون أي خصم من رصيدهم!
-        </p>
-        <div class="ref-box">
-          <input type="text" class="ref-input" id="ref
+<section style="margin-top:24px; background:#ffffff; border:1px solid #e1e8f3; border-radius:20px; padding:clamp(20px, 4vw, 34px); box-shadow:0 10px 28px rgba(29,36,51,0.07);">
+<h2 style="margin:0 0 16px 0; font-size:clamp(1.45rem, 3.2vw, 2rem); line-height:1.22; color:#14213d;">❓ Common Questions</h2>
+<p style="margin:0 0 8px 0; color:#14213d;"><strong>Do I need to install anything else first?</strong></p>
+<p style="margin:0 0 18px 0; color:#344563;">No. The releases page provides everything the app needs. There is no separate runtime or extra download to hunt down.</p>
+<p style="margin:0 0 8px 0; color:#14213d;"><strong>The app opened but the game looks small.</strong></p>
+<p style="margin:0 0 18px 0; color:#344563;">Drag the corner of the window to make it larger, or switch on full-screen mode from the app's menu. Both options keep the picture clean instead of blurry.</p>
+<p style="margin:0 0 8px 0; color:#14213d;"><strong>My controller is not responding.</strong></p>
+<p style="margin:0 0 18px 0; color:#344563;">Close the app, plug the controller in, then open the app again so it can detect the device at startup. Wireless controllers often need to be paired before the app is launched.</p>
+<p style="margin:0 0 8px 0; color:#14213d;"><strong>Can I move the app to another computer?</strong></p>
+<p style="margin:0 0 18px 0; color:#344563;">Yes. Visit the releases page on the new computer and download the version for that operating system. Your ROM file travels separately, so copy it across as well.</p>
+<p style="margin:0 0 8px 0; color:#14213d;"><strong>Where do I check for updates?</strong></p>
+<p style="margin:0 0 0 0; color:#344563;">The same releases page always lists the newest version at the top. Bookmark it and check back occasionally, especially before starting a long play session.</p>
+</section>
+
+</main>
+</body>
+</html>
